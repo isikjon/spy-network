@@ -10,6 +10,8 @@
     "start-web-dev": "npx expo start --web",
     "android": "npx expo run:android",
     "lint": "expo lint",
+    "test": "vitest run",
+    "test:watch": "vitest",
     "backend": "bun run backend/server.ts",
     "backend:dev": "bun --watch run backend/server.ts",
     "ios": "expo run:ios",
@@ -74,7 +76,8 @@
     "@types/react": "~19.1.10",
     "eslint": "^9.31.0",
     "eslint-config-expo": "~10.0.0",
-    "typescript": "~5.9.2"
+    "typescript": "~5.9.2",
+    "vitest": "^3.2.4"
   },
   "private": true
 }

@@ -1,5 +1,6 @@
 import { useApp } from '@/contexts/AppContext';
-import { getInlineAdPositions, shouldShowInterstitial } from '@/lib/ads';
+import { ADS_CONFIG, getInlineAdPositions, shouldShowInterstitial } from '@/lib/ads';
+import { whenYandexAdsReady } from '@/lib/yandex-ads-init';
 import { router } from 'expo-router';
 import {
   BookOpen,
@@ -28,6 +29,7 @@ import {
   Modal,
   Alert,
   Platform,
+  InteractionManager,
   ActivityIndicator,
   useWindowDimensions,
   Pressable,
@@ -57,6 +59,12 @@ if (Platform.OS !== 'web') {
 async function showInterstitialAd() {
   if (!InterstitialAdLoaderClass || !AdRequestConfigClass) return;
   try {
+    await whenYandexAdsReady();
+    if (Platform.OS === 'ios') {
+      await new Promise<void>((resolve) => {
+        InteractionManager.runAfterInteractions(() => resolve());
+      });
+    }
     const loader = await InterstitialAdLoaderClass.create();
     const config = new AdRequestConfigClass({ adUnitId: ADS_CONFIG.INTERSTITIAL_ID });
     const ad = await loader.loadAd(config);

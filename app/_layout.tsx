@@ -11,24 +11,11 @@ import LoadingScreen from "@/components/LoadingScreen";
 import Tutorial from "@/components/Tutorial";
 import { trpc, trpcClient } from "@/lib/trpc";
 import { isStaffWebBuild } from "@/lib/staff";
-
-let adsInitialized = false;
-
-function initYandexAds() {
-  if (adsInitialized || Platform.OS === 'web') return;
-  adsInitialized = true;
-  try {
-    const { MobileAds } = require('yandex-mobile-ads');
-    MobileAds.initialize();
-    console.log('[ads] Yandex Mobile Ads initialized');
-  } catch (e) {
-    console.warn('[ads] Failed to init Yandex Ads:', e);
-  }
-}
+import { isAppOpenAdSupported, startYandexAdsInitialization } from "@/lib/yandex-ads-init";
 
 let appOpenShown = false;
 async function showAppOpenAd() {
-  if (Platform.OS === 'web' || appOpenShown) return;
+  if (Platform.OS === "web" || appOpenShown || !isAppOpenAdSupported()) return;
   appOpenShown = true;
   try {
     const { AppOpenAdLoader, AdRequestConfiguration } = require('yandex-mobile-ads');
@@ -150,7 +137,7 @@ function RootLayoutNav() {
 export default function RootLayout() {
   useEffect(() => {
     SplashScreen.hideAsync();
-    initYandexAds();
+    startYandexAdsInitialization();
 
     if (Platform.OS === "android") {
       NavigationBar.setBackgroundColorAsync("rgba(0,0,0,0.01)");
