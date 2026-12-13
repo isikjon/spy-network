@@ -21,9 +21,9 @@ type AdminSession = {
 export const adminUserKey = (username: string) => `admin:user:${username}`;
 const adminSessionKey = (token: string) => `admin:session:${token}`;
 
-const DEFAULT_SECRET = "spy-network-default-secret-change-in-production";
+const DEFAULT_SECRET = "";
 const DEFAULT_ADMIN_USERNAME = "admin";
-const DEFAULT_ADMIN_PASSWORD = "admin123";
+const DEFAULT_ADMIN_PASSWORD = process.env.ADMIN_DEFAULT_PASSWORD ?? "";
 
 const ADMIN_AUTH_SECRET =
   typeof process.env.RORK_ADMIN_AUTH_SECRET === "string" &&
